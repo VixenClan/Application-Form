@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vixen Clan · Recruitment</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦊</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--void:#09040f;--plum:#170b2a;--card:#1d0f35cc;--violet:#7c3aed;--orchid:#c084fc;--glow:#ede0ff;--mute:#a78bcb;--line:#7c3aed55;--err:#ff7aa8;
+--fd:'Unbounded','Trebuchet MS',sans-serif;--fb:'Manrope','Segoe UI',sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(1200px 700px at 70% -10%,#3b1670 0%,transparent 60%),radial-gradient(900px 600px at 0% 100%,#2a0f55 0%,transparent 55%),var(--void);color:var(--glow);font-family:var(--fb);overflow-x:hidden;cursor:default}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+#aura{position:fixed;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,#a855f755,transparent 65%);pointer-events:none;z-index:0;transform:translate(-50%,-50%);left:50%;top:50%;transition:opacity .3s}
+main{position:relative;z-index:1;min-height:100%;display:grid;place-items:center;padding:28px 18px 60px}
+.screen{display:none;width:min(760px,100%);animation:in .6s cubic-bezier(.2,.9,.3,1) both}
+.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(26px) scale(.97);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes out{to{opacity:0;transform:translateY(-20px) scale(.97);filter:blur(8px)}}
+.leave{animation:out .3s ease forwards!important}
+#mute{position:fixed;top:14px;right:14px;z-index:5;background:#1d0f35;border:1px solid var(--line);color:var(--glow);width:44px;height:44px;border-radius:50%;font-size:18px;cursor:pointer;transition:.2s}
+#mute:hover{box-shadow:0 0 18px var(--violet);transform:rotate(-12deg) scale(1.08)}
+
+/* welcome */
+.hero{text-align:center}
+.moon{width:150px;height:150px;margin:0 auto 18px;border-radius:50%;position:relative;background:radial-gradient(circle at 35% 30%,#f3e8ff,#b57cff 45%,#5b21b6 85%);box-shadow:0 0 60px #9d4dff99,0 0 160px #7c3aed66;animation:float 5s ease-in-out infinite;display:grid;place-items:center;font-size:78px;cursor:pointer;user-select:none}
+.moon::after{content:"";position:absolute;inset:-18px;border-radius:50%;border:1px dashed #c084fc88;animation:spin 18s linear infinite}
+.moon:active{transform:scale(.92)}
+.logo{display:block;width:min(520px,90%);height:auto;margin:0 auto 4px;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(ellipse 60% 62% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 60% 62% at 50% 50%,#000 58%,transparent 100%);filter:drop-shadow(0 0 36px #7c3aed99);animation:float 5s ease-in-out infinite;cursor:pointer;user-select:none;transition:filter .3s}
+.logo:hover{filter:drop-shadow(0 0 56px #c084fc) brightness(1.12)}
+.logo:active{transform:scale(.95)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes float{50%{transform:translateY(-14px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{font-family:var(--fd);font-weight:800;font-size:clamp(44px,10vw,92px);letter-spacing:-.03em;line-height:1;background:linear-gradient(100deg,#fff 10%,#d8b4fe 45%,#8b5cf6 90%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 40px #a855f755}
+.hero h1 span{display:inline-block;transition:transform .25s}
+.hero h1 span:hover{transform:translateY(-10px) rotate(-6deg)}
+.sub{font-family:var(--fd);font-size:clamp(12px,2.6vw,16px);color:var(--orchid);margin:6px 0 6px;min-height:24px}
+.caret{display:inline-block;width:2px;height:1em;background:var(--orchid);margin-left:3px;vertical-align:-2px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{color:var(--mute);max-width:46ch;margin:10px auto 30px;line-height:1.6}
+
+button{font-family:inherit}
+.btn{position:relative;overflow:hidden;border:0;color:#fff;font-weight:800;font-size:16px;padding:15px 30px;border-radius:14px;cursor:pointer;background:linear-gradient(120deg,#7c3aed,#a855f7);box-shadow:0 8px 30px #7c3aed77,inset 0 1px #ffffff55;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 44px #a855f7aa,inset 0 1px #ffffff55}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:#ffffff0d;box-shadow:inset 0 0 0 1px var(--line);color:var(--glow)}
+.btn:disabled{opacity:.4;pointer-events:none}
+.ripple{position:absolute;border-radius:50%;background:#fff6;transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+
+/* choose */
+.title{font-family:var(--fd);font-size:clamp(24px,5vw,38px);text-align:center;margin-bottom:8px}
+.title+p{text-align:center;color:var(--mute);margin-bottom:28px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:600px){.pick{grid-template-columns:1fr}}
+.door{--tx:0deg;--ty:0deg;text-align:left;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(10px);border-radius:22px;padding:28px 24px;color:inherit;cursor:pointer;transform:perspective(800px) rotateX(var(--ty)) rotateY(var(--tx));transition:transform .15s,box-shadow .3s,border-color .3s;position:relative;overflow:hidden}
+.door:hover{border-color:var(--orchid);box-shadow:0 0 50px #8b5cf655}
+.door::before{content:"";position:absolute;inset:-60% -20% auto auto;width:220px;height:220px;background:radial-gradient(circle,#c084fc55,transparent 65%);transition:.4s}
+.door:hover::before{transform:translate(-30px,40px) scale(1.4)}
+.door .ic{font-size:44px;display:block;margin-bottom:14px;transition:transform .4s}
+.door:hover .ic{transform:rotate(-12deg) scale(1.2)}
+.door b{font-family:var(--fd);font-size:19px;display:block;margin-bottom:8px}
+.door span.d{color:var(--mute);font-size:14px;line-height:1.5}
+.door i{display:block;margin-top:16px;font-style:normal;font-weight:800;color:var(--orchid)}
+.back{display:block;margin:26px auto 0}
+
+/* wizard */
+.card{border:1px solid var(--line);background:var(--card);backdrop-filter:blur(14px);border-radius:26px;padding:clamp(22px,5vw,40px);box-shadow:0 30px 80px #0008,0 0 60px #7c3aed22}
+.bar{height:8px;border-radius:9px;background:#ffffff12;overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#7c3aed,#e9d5ff);box-shadow:0 0 14px #c084fc;transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-bottom:22px}
+.q{animation:in .45s both}
+.q label{display:block;font-family:var(--fd);font-weight:500;font-size:clamp(17px,3.6vw,23px);line-height:1.35;margin-bottom:6px}
+.q label em{color:var(--err);font-style:normal}
+.hint{color:var(--mute);font-size:14px;margin-bottom:16px}
+.in{width:100%;background:#0c0618aa;border:1.5px solid var(--line);color:var(--glow);font:600 18px var(--fb);padding:15px 16px;border-radius:14px;outline:0;transition:.25s;resize:vertical}
+.in:focus{border-color:var(--orchid);box-shadow:0 0 0 4px #a855f733,0 0 28px #a855f755}
+.in::placeholder{color:#7c5ea8}
+textarea.in{min-height:130px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1.5px solid var(--line);background:#0c061888;color:var(--glow);padding:11px 16px;border-radius:999px;font:600 15px var(--fb);cursor:pointer;transition:.2s;position:relative;overflow:hidden}
+.chip:hover{border-color:var(--orchid);transform:translateY(-2px)}
+.chip.sel{background:linear-gradient(120deg,#7c3aed,#a855f7);border-color:transparent;box-shadow:0 0 22px #a855f799;animation:pop .35s}
+.chip.sel::before{content:"✓ "}
+.yn .chip{flex:1;text-align:center;font-size:18px;padding:16px}
+@keyframes pop{40%{transform:scale(1.12)}}
+.other{margin-top:12px;display:none}
+.other.on{display:block;animation:in .3s both}
+.err{color:var(--err);font-size:14px;min-height:20px;margin-top:10px}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.nav{display:flex;gap:12px;justify-content:space-between;margin-top:22px;align-items:center}
+.kb{color:var(--mute);font-size:12px}
+.kb kbd{background:#ffffff14;border:1px solid var(--line);border-radius:6px;padding:2px 7px;font:inherit}
+
+/* done */
+.done{text-align:center}
+.done .moon{width:120px;height:120px;font-size:60px}
+.done p{color:var(--mute);margin:12px auto 26px;max-width:42ch;line-height:1.6}
+.demo{display:inline-block;margin-bottom:18px;padding:8px 14px;border-radius:10px;background:#ffb02e1a;border:1px solid #ffb02e66;color:#ffd58a;font-size:13px}
+.tag{position:fixed;bottom:10px;left:0;right:0;text-align:center;color:#7c5ea8;font-size:12px;z-index:1;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+:focus-visible{outline:2px solid var(--orchid);outline-offset:3px}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas><div id="aura"></div>
+<button id="mute" title="Sound on/off" aria-label="Toggle sound">🔊</button>
+
+<main>
+  <!-- WELCOME -->
+  <section class="screen on hero" id="welcome">
+    <img class="logo" id="moon" src="logo.jpg" alt="Vixen Clan logo" title="Poke the logo" draggable="false">
+    <h1 id="logo" class="sr" aria-label="Vixen"></h1>
+    <div class="sub"><span id="typed"></span><span class="caret"></span></div>
+    <p class="lead">Welcome to the Vixen Clan recruitment hub. New here? Apply as a member. Already bringing people in? Fill in your recruiter assessment.</p>
+    <button class="btn" data-go="choose">Enter the den</button>
+  </section>
+
+  <!-- CHOOSE -->
+  <section class="screen" id="choose">
+    <h2 class="title">What are you here to do?</h2>
+    <p>Pick one. It takes about two minutes.</p>
+    <div class="pick">
+      <button class="door" data-form="member"><span class="ic">💜</span><b>Member Application</b><span class="d">For new participants who want to join the Vixen Clan. Only Vixen Staff will see your answers.</span><i>Start application</i></button>
+      <button class="door" data-form="recruiter"><span class="ic">🕵️</span><b>Recruiter Assessment</b><span class="d">For recruiters to review the people they brought in and recommend them to the clan.</span><i>Start assessment</i></button>
+    </div>
+    <button class="btn ghost back" data-go="welcome">Back to welcome</button>
+  </section>
+
+  <!-- WIZARD -->
+  <section class="screen" id="wizard">
+    <div class="card">
+      <div class="bar"><i id="prog"></i></div>
+      <div class="meta"><span id="formName"></span><span id="count"></span></div>
+      <div id="qbox"></div>
+      <div class="err" id="err" role="alert"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prev">Back</button>
+        <span class="kb"><kbd>Enter</kbd> to continue</span>
+        <button class="btn" id="next">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DONE -->
+  <section class="screen done" id="done">
+    <div class="moon">🎉</div>
+    <h2 class="title" id="doneTitle">Sent!</h2>
+    <div id="demoNote"></div>
+    <p id="doneText"></p>
+    <button class="btn" data-go="choose">Back to start</button>
+  </section>
+</main>
+<div class="tag">Never share passwords here. Your answers are only seen by Vixen Staff. 💜</div>
+
+<script>
+/* ============ SETTINGS ============ */
+// Paste your Discord webhook URL here (see the setup guide). While it is empty, the site runs in demo mode.
+const WEBHOOK_URL = "https://discord.com/api/webhooks/1579757281363501156/hWXoZJrv4zNd4qgB9uqSk2w2L2XB_1fO8qacmvE4g2ajUeVtMLpVrSTsIIJOvZw7nq1K";
+
+/* ============ FORM CONTENT (copied from the two Google Forms) ============ */
+const FORMS = {
+  member: {
+    name: "Vixen Clan Recruitment Application",
+    done: ["Application sent!", "Thanks for applying to Vixen. Our staff will review your application and reach out on Discord. 💜"],
+    q: [
+      {k:"roblox_username", t:"text", l:"Roblox Username", r:1},
+      {k:"roblox_display", t:"text", l:"Roblox Display Name", r:1},
+      {k:"discord_username", t:"text", l:"Discord Username", r:1},
+      {k:"age", t:"text", l:"Age", h:"Optional. Skip if you prefer not to say.", r:0},
+      {k:"country_timezone", t:"text", l:"Country/Timezone", r:1},
+      {k:"recruited_by", t:"text", l:"Who recruited or invited you to Vixen?", h:"Ex. VXN_Name", r:1},
+      {k:"previous_clan", t:"text", l:"Have you been part of another Clan before? If yes, which Clan?", r:1},
+      {k:"why_join", t:"area", l:"Why do you want to join Vixen Clan?", r:1},
+      {k:"activities", t:"multi", l:"What activities are you interested in?", r:1, o:["Raids","Dance Collaborations","Fashion Show","Hangouts","Clan Events","Content Creation"], other:1},
+      {k:"skills", t:"multi", l:"What skills or talents can you contribute to help Vixen grow?", r:1, o:["Dancing / Formation","Outfit Styling / Fitmaking","Video Editing","Videography / Recording","Graphic Design / Poster Making","Hosting Events","Recruiting","Event Management","Leadership","No specific skills yet, but willing to help ;)"], other:1},
+      {k:"respect_rules", t:"yn", l:"Are you willing to respect the Vixen's rules, members, staff and leadership?", r:1},
+      {k:"participate", t:"yn", l:"Are you willing to participate and help with clan activities when your schedule allows?", r:1}
+    ]
+  },
+  recruiter: {
+    name: "Recruiters Assessment",
+    done: ["Assessment sent!", "Thank you, recruiter. Your assessment was delivered to the Vixen Staff. 💜"],
+    q: [
+      {k:"recruiter_roblox", t:"text", l:"Recruiter's Roblox Username and Display Name", h:"Ex: Username (Display Name)", r:1},
+      {k:"recruiter_discord", t:"text", l:"Recruiter's Discord Username and Display Name", h:"Ex: Username (Display Name)", r:1},
+      {k:"recruited", t:"text", l:"Who did you recruit?", h:"Enter their Roblox Display Name/s", r:1},
+      {k:"spoke_to", t:"yn", l:"Have you personally spoken to or assisted the applicant?", r:1},
+      {k:"answered_properly", t:"yn", l:"Do you think the applicant answered the application questions properly?", r:1},
+      {k:"respectful", t:"yn", l:"Does the applicant demonstrate respectful behavior?", r:1},
+      {k:"understands_values", t:"yn", l:"Does the applicant understand the Vixen's values and expectation?", r:1},
+      {k:"recommend", t:"yn", l:"Do you recommend this applicant to be part of the Vixen Clan?", r:1},
+      {k:"comment", t:"area", l:"Additional Comment or Concerns", h:"Optional.", r:0}
+    ]
+  }
+};
+
+/* ============ HELPERS ============ */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+/* ============ SOUND (Web Audio, no files needed) ============ */
+let ac = null, muted = false;
+function audio(){ if(!ac){ try{ ac = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(ac && ac.state==="suspended") ac.resume(); return ac; }
+function tone(f, d=.12, type="sine", v=.07, slide=0, when=0){
+  if(muted) return; const c = audio(); if(!c) return;
+  const t = c.currentTime + when, o = c.createOscillator(), g = c.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t);
+  if(slide) o.frequency.exponentialRampToValueAtTime(f*slide, t+d);
+  g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t+d);
+  o.connect(g).connect(c.destination); o.start(t); o.stop(t+d+.02);
+}
+const sfx = {
+  click: () => { tone(520,.09,"triangle",.08,1.6); tone(780,.12,"sine",.05,1,.04); },
+  hover: () => tone(900+Math.random()*200,.04,"sine",.025),
+  key:   () => tone(1200+Math.random()*500,.035,"square",.02),
+  pick:  () => { tone(660,.08,"triangle",.07); tone(990,.14,"triangle",.06,1,.06); },
+  next:  () => tone(440,.16,"sawtooth",.04,1.5),
+  back:  () => tone(520,.16,"sawtooth",.04,.6),
+  err:   () => { tone(180,.18,"square",.06,.7); tone(150,.2,"square",.06,.7,.12); },
+  win:   () => [523,659,784,1047,1319].forEach((f,i)=>tone(f,.35,"triangle",.07,1,i*.1)),
+  moon:  () => tone(300+Math.random()*500,.3,"sine",.08,2)
+};
+$("#mute").onclick = e => { muted = !muted; e.target.textContent = muted ? "🔇" : "🔊"; if(!muted) sfx.click(); };
+
+/* ============ BACKGROUND PARTICLES (react to the mouse, burst on click) ============ */
+const cv = $("#fx"), cx = cv.getContext("2d"); let W, H, dots = [], bursts = [], mouse = {x:-999,y:-999};
+function size(){ W = cv.width = innerWidth; H = cv.height = innerHeight; dots = Array.from({length: Math.min(110, W*H/14000|0)}, () => ({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:Math.random()*2+.6})); }
+addEventListener("resize", size); size();
+function burst(x, y, n=26, power=5){ for(let i=0;i<n;i++){ const a = Math.random()*6.283, s = Math.random()*power+1; bursts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,h:265+Math.random()*50}); } }
+(function loop(){
+  cx.clearRect(0,0,W,H);
+  for(const p of dots){
+    const dx = p.x-mouse.x, dy = p.y-mouse.y, d = Math.hypot(dx,dy);
+    if(d<140){ p.vx += dx/d*.05; p.vy += dy/d*.05; }
+    p.vx *= .99; p.vy *= .99; p.x += p.vx; p.y += p.vy;
+    if(p.x<0||p.x>W) p.vx*=-1; if(p.y<0||p.y>H) p.vy*=-1;
+    cx.fillStyle = "#c084fc"; cx.globalAlpha = .7; cx.beginPath(); cx.arc(p.x,p.y,p.r,0,6.283); cx.fill();
+  }
+  for(let i=0;i<dots.length;i++) for(let j=i+1;j<dots.length;j++){
+    const a = dots[i], b = dots[j], d = Math.hypot(a.x-b.x,a.y-b.y);
+    if(d<110){ cx.globalAlpha = (1-d/110)*.25; cx.strokeStyle = "#a855f7"; cx.beginPath(); cx.moveTo(a.x,a.y); cx.lineTo(b.x,b.y); cx.stroke(); }
+  }
+  bursts = bursts.filter(b => b.life>0);
+  for(const b of bursts){ b.x+=b.vx; b.y+=b.vy; b.vy+=.1; b.life-=.02; cx.globalAlpha = Math.max(b.life,0); cx.fillStyle = `hsl(${b.h} 90% 70%)`; cx.fillRect(b.x,b.y,4,4); }
+  requestAnimationFrame(loop);
+})();
+addEventListener("pointermove", e => { mouse.x = e.clientX; mouse.y = e.clientY; const a = $("#aura"); a.style.left = e.clientX+"px"; a.style.top = e.clientY+"px"; });
+addEventListener("pointerdown", e => { burst(e.clientX, e.clientY, 14, 3); const b = e.target.closest(".btn,.chip,.door"); if(b){ const r = document.createElement("span"), bb = b.getBoundingClientRect(), s = Math.max(bb.width,bb.height); r.className = "ripple"; r.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX-bb.left-s/2}px;top:${e.clientY-bb.top-s/2}px`; b.appendChild(r); setTimeout(()=>r.remove(),600); } });
+document.addEventListener("pointerover", e => { const t = e.target.closest(".btn,.chip,.door"); if(t && !t.contains(e.relatedTarget)) sfx.hover(); });
+
+/* ============ WELCOME: bouncy logo + typing tagline ============ */
+$("#logo").innerHTML = [..."Vixen"].map(c => `<span>${c}</span>`).join("");
+$$("#logo span").forEach(s => s.onmouseenter = () => sfx.moon());
+$("#moon").onclick = e => { sfx.moon(); const r = e.target.getBoundingClientRect(); burst(r.left+r.width/2, r.top+r.height/2, 40, 7); };
+const lines = ["Where every fox finds its pack.", "Raids. Dance. Fashion. Family.", "Your story starts with one form."];
+(async function type(){ let i = 0; const el = $("#typed"); for(;;){ const s = lines[i++ % lines.length]; for(let n=1;n<=s.length;n++){ el.textContent = s.slice(0,n); if(n%2) sfx.key(); await new Promise(r=>setTimeout(r,55)); } await new Promise(r=>setTimeout(r,1800)); for(let n=s.length;n>=0;n--){ el.textContent = s.slice(0,n); await new Promise(r=>setTimeout(r,22)); } await new Promise(r=>setTimeout(r,300)); } })();
+
+/* ============ SCREENS ============ */
+function show(id){
+  const cur = $(".screen.on"); if(cur && cur.id===id) return;
+  const go = () => { $$(".screen").forEach(s => s.classList.remove("on","leave")); $("#"+id).classList.add("on"); scrollTo({top:0}); };
+  if(cur){ cur.classList.add("leave"); setTimeout(go, 280); } else go();
+}
+document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if(g){ sfx.click(); show(g.dataset.go); } });
+$$(".door").forEach(d => {
+  d.onclick = () => { sfx.pick(); startForm(d.dataset.form); };
+  d.onpointermove = e => { const r = d.getBoundingClientRect(); d.style.setProperty("--tx", ((e.clientX-r.left)/r.width-.5)*12+"deg"); d.style.setProperty("--ty", -((e.clientY-r.top)/r.height-.5)*12+"deg"); };
+  d.onpointerleave = () => { d.style.setProperty("--tx","0deg"); d.style.setProperty("--ty","0deg"); };
+});
+
+/* ============ WIZARD ============ */
+let F, key, step, ans;
+function startForm(k){ key = k; F = FORMS[k]; step = 0; ans = {}; $("#formName").textContent = F.name; show("wizard"); setTimeout(render, 300); }
+
+function render(){
+  const q = F.q[step], box = $("#qbox"); $("#err").textContent = "";
+  $("#count").textContent = `Question ${step+1} of ${F.q.length}`;
+  $("#prog").style.width = (step/F.q.length*100) + "%";
+  $("#next").textContent = step === F.q.length-1 ? "Send it" : "Next";
+  $("#prev").style.visibility = "visible";
+  const v = ans[q.k];
+  let h = `<div class="q"><label for="a">${q.l}${q.r ? " <em>*</em>" : ""}</label>${q.h ? `<div class="hint">${q.h}</div>` : `<div class="hint">${q.r ? "" : "Optional"}</div>`}`;
+  if(q.t === "text") h += `<input class="in" id="a" autocomplete="off" placeholder="Your answer">`;
+  if(q.t === "area") h += `<textarea class="in" id="a" placeholder="Your answer"></textarea>`;
+  if(q.t === "yn") h += `<div class="chips yn" id="a">${["Yes","No"].map(o=>`<button class="chip" data-v="${o}">${o}</button>`).join("")}</div>`;
+  if(q.t === "multi") h += `<div class="chips" id="a">${q.o.map(o=>`<button class="chip" data-v="${o}">${o}</button>`).join("")}${q.other ? `<button class="chip" data-other="1">Other…</button>` : ""}</div><input class="in other" id="oth" placeholder="Type your own answer">`;
+  box.innerHTML = h + "</div>";
+  const a = $("#a");
+  if(q.t === "text" || q.t === "area"){ a.value = v || ""; a.focus(); a.oninput = () => sfx.key(); }
+  else {
+    const set = new Set((v || "").split(", ").filter(Boolean)), oth = $("#oth");
+    $$("#a .chip").forEach(c => {
+      if(c.dataset.v && set.has(c.dataset.v)) c.classList.add("sel");
+      c.onclick = () => {
+        sfx.pick();
+        if(c.dataset.other){ c.classList.toggle("sel"); oth.classList.toggle("on", c.classList.contains("sel")); if(oth.classList.contains("on")) oth.focus(); return; }
+        if(q.t === "yn") $$("#a .chip").forEach(x => x.classList.remove("sel"));
+        c.classList.toggle("sel", q.t === "yn" ? true : !c.classList.contains("sel"));
+      };
+    });
+    if(oth){ const prev = (v||"").split(", ").find(x => x.startsWith("Other: ")); if(prev){ oth.value = prev.slice(7); oth.classList.add("on"); $("[data-other]").classList.add("sel"); } oth.oninput = () => sfx.key(); }
+  }
+}
+
+function read(){
+  const q = F.q[step], a = $("#a");
+  if(q.t === "text" || q.t === "area") return a.value.trim();
+  const out = $$("#a .chip.sel[data-v]").map(c => c.dataset.v), oth = $("#oth");
+  if(oth && oth.classList.contains("on") && oth.value.trim()) out.push("Other: " + oth.value.trim());
+  return out.join(", ");
+}
+
+function fail(msg){ $("#err").textContent = msg; sfx.err(); const c = $(".card"); c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake"); }
+
+$("#next").onclick = async () => {
+  const q = F.q[step], v = read();
+  if(q.r && !v) return fail("This question is required.");
+  ans[q.k] = v;
+  if(step < F.q.length-1){ sfx.next(); step++; render(); return; }
+  await submit();
+};
+$("#prev").onclick = () => { if(step === 0){ sfx.back(); show("choose"); return; } ans[F.q[step].k] = read(); sfx.back(); step--; render(); };
+document.addEventListener("keydown", e => {
+  if($("#wizard").classList.contains("on") && e.key === "Enter" && e.target.tagName !== "TEXTAREA" && !e.target.closest(".chip") ) { e.preventDefault(); $("#next").click(); }
+  if($("#wizard").classList.contains("on") && e.key === "Enter" && e.target.tagName === "TEXTAREA" && (e.ctrlKey || e.metaKey)) $("#next").click();
+});
+
+async function submit(){
+  const btn = $("#next"); btn.disabled = true; btn.textContent = "Sending…"; $("#prog").style.width = "100%";
+  let demo = !WEBHOOK_URL;
+  if(!demo && !/^https:\/\/(\w+\.)?discord(app)?\.com\/api\/webhooks\/\d+\/[\w-]+/.test(WEBHOOK_URL.trim())){ btn.disabled = false; btn.textContent = "Send it"; return fail("The webhook link in this page looks wrong. Copy it again from Discord."); }
+  if(!demo){
+    try{
+      const fd = new FormData();
+      const cut = (t, n) => (t || "—").length > n ? t.slice(0, n - 1) + "…" : (t || "—");
+      const who = key === "member"
+        ? `💜 **${cut(ans.roblox_display || ans.roblox_username, 80)}** filled out a **Member Application**\n🤝 Recruited by: **${cut(ans.recruited_by, 80)}**`
+        : `🕵️ **${cut(ans.recruiter_roblox, 80)}** filled out a **Recruiter Assessment**\n🎯 Recruited: **${cut(ans.recruited, 80)}**`;
+      const embed = {title: "📨 New " + (key === "member" ? "Member Application" : "Recruiter Assessment"), description: who, color: 0x8b5cf6,
+        fields: F.q.map(q => ({name: cut(q.l, 250), value: cut(ans[q.k], 300)})), footer: {text: "Sent from the Vixen website"}};
+      fd.append("payload_json", JSON.stringify({username:"Vixen Website", content:"", embeds:[embed]}));
+      fd.append("files[0]", new Blob([JSON.stringify({type:key, answers:ans})], {type:"application/json"}), "vixen_submission.json");
+      const r = await fetch(WEBHOOK_URL.trim(), {method:"POST", body:fd});
+      if(!r.ok){ console.error("Webhook error", r.status, await r.text().catch(()=>"")); btn.disabled = false; btn.textContent = "Send it"; return fail(r.status===404 ? "Discord says this webhook does not exist (404). Copy a fresh link." : r.status===429 ? "Too many sends. Wait a few seconds and try again." : "Discord rejected the form (error " + r.status + ")."); }
+    }catch(e){ console.error(e); btn.disabled = false; btn.textContent = "Send it"; return fail("Could not reach Discord (" + e.message + "). Check your connection and try again."); }
+  } else await new Promise(r => setTimeout(r, 700));
+  btn.disabled = false;
+  $("#doneTitle").textContent = F.done[0]; $("#doneText").textContent = F.done[1];
+  $("#demoNote").innerHTML = demo ? `<div class="demo">Demo mode: set WEBHOOK_URL in the page to send answers to Discord.</div>` : "";
+  show("done"); sfx.win();
+  for(let i=0;i<6;i++) setTimeout(() => burst(Math.random()*W, H*.25+Math.random()*H*.3, 40, 7), i*180);
+}
+</script>
+</body>
+</html>
